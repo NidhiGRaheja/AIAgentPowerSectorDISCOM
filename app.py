@@ -226,6 +226,7 @@ def allocate(complaints, teams, use_roads):
         if use_roads and all(x[2] == "OSRM road-route estimate" for x in candidates):
             chosen = min(candidates, key=lambda x: x[0])
             proximity_text = f"{chosen[0]:.2f} km"
+            chosen_basis = chosen[2]
         else:
             # If any routing lookup fails, avoid mixing kilometres with text scores.
             # Choose by locality similarity and label the result as an unverified heuristic.
@@ -234,8 +235,6 @@ def allocate(complaints, teams, use_roads):
             ))
             proximity_text = "Not verified"
             chosen_basis = "Locality text similarity only (not a distance)"
-        else:
-            chosen_basis = chosen[2]
 
         team_used.add(chosen[1])
         recommendations.append({
